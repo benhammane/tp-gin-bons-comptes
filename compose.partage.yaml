@@ -1,0 +1,21 @@
+# TP avec la base commune : chaque PC lance son serveur Gin, tous partagent la même base PostgreSQL.
+# L'adresse de la base est dans le fichier .env (voir .env.example).
+services:
+  app:
+    image: golang:1.26-alpine
+    working_dir: /src
+    volumes:
+      - .:/src
+      - go_mod_cache:/go/pkg/mod
+    command: sh -c "go mod tidy && go run ."
+    env_file:
+      - .env
+    environment:
+      TP_ROOM: gin-atelier-1
+      LISTEN_HOST: "0.0.0.0"
+      PORT: "8081"
+      GIN_MODE: release
+    ports:
+      - "127.0.0.1:8081:8081"
+volumes:
+  go_mod_cache:
