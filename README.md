@@ -12,7 +12,13 @@ Installez Docker Desktop et un éditeur (VS Code par exemple). Ni Go ni PostgreS
 
 Pendant le TP, tout le monde partage la même base PostgreSQL : chaque PC lance son propre serveur Gin, mais les dépenses sont enregistrées au même endroit. Vous verrez donc les dépenses des autres participants.
 
-L'adresse de la base vous est donnée par les animateurs pendant l'atelier. Copiez `.env.example` en `.env`, puis remplacez la ligne `DATABASE_URL=...` par cette adresse. Le fichier `.env` ne doit jamais être publié.
+L'adresse de la base est déjà dans le fichier `.env.example`. Il suffit de le copier en `.env` :
+
+```powershell
+copy .env.example .env
+```
+
+Sous macOS ou Linux : `cp .env.example .env`. Cette base ne sert que pendant l'atelier.
 
 ## Démarrer
 
